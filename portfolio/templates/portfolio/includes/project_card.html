@@ -1,0 +1,16 @@
+<article class="project-card tone-{{ project.category }}">
+    <a href="{{ project.get_absolute_url }}" class="card-link">
+        <p class="category">{{ project.get_category_display }}</p>
+        {% if subheading %}
+            <h3>{{ project.title }}</h3>
+        {% else %}
+            <h2>{{ project.title }}</h2>
+        {% endif %}
+        <p class="card-summary">{{ project.summary }}</p>
+        <ul class="tool-list" role="list">
+            {% for tool in project.tool_list|slice:":3" %}
+                <li>{{ tool }}</li>
+            {% endfor %}
+        </ul>
+    </a>
+</article>

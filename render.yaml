@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: luke-rodgers-ai-portfolio
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: python -m pip install -r requirements-production.txt && python manage.py collectstatic --noinput
+    startCommand: >-
+      python manage.py migrate --noinput &&
+      python manage.py configure_profile &&
+      python -m gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --access-logfile -
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.2
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: PORTFOLIO_PROFILE_JSON
+        sync: false

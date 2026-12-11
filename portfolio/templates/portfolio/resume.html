@@ -1,0 +1,20 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Résumé | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <header class="page-heading">
+        <h1>Résumé</h1>
+        {% if profile.display_name %}<p class="lead">{{ profile.display_name }}</p>{% endif %}
+    </header>
+    <div class="prose">
+        {% if profile.resume %}
+            <a class="button" href="{{ profile.resume.url }}" download>Download résumé</a>
+        {% else %}
+            <p>Résumé coming soon.</p>
+            <a href="{% url 'portfolio:skills' %}">Browse skills and project experience</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

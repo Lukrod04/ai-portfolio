@@ -1,0 +1,43 @@
+{% extends "portfolio/base.html" %}
+
+{% block content %}
+<section class="container home-hero" aria-labelledby="home-heading">
+    <div class="hero-intro">
+        {% if profile.display_name %}
+            <p class="owner-name">{{ profile.display_name }}</p>
+        {% endif %}
+        <h1 id="home-heading">Applied AI &amp;<br>Django projects</h1>
+        <p class="lead">Explore chatbots, AI agents, machine learning models, and web apps through the problems they solve.</p>
+        <a class="button" href="{% url 'portfolio:projects' %}">Browse projects</a>
+    </div>
+
+    {% if featured_project %}
+        <article class="spotlight">
+            <div>
+                <p class="spotlight-category">{{ featured_project.get_category_display }}</p>
+                <h2>{{ featured_project.title }}</h2>
+            </div>
+            {% if featured_project.workflow_steps %}
+                {% include "portfolio/includes/workflow.html" with steps=featured_project.workflow_steps only %}
+            {% else %}
+                <p>{{ featured_project.summary }}</p>
+            {% endif %}
+            <a class="spotlight-link" href="{{ featured_project.get_absolute_url }}">Explore this project</a>
+        </article>
+    {% endif %}
+</section>
+
+{% if more_projects %}
+    <section class="container home-projects" aria-labelledby="more-projects">
+        <div class="section-heading">
+            <h2 id="more-projects">More projects</h2>
+            <a href="{% url 'portfolio:projects' %}">See all projects</a>
+        </div>
+        <div class="project-grid">
+            {% for project in more_projects %}
+                {% include "portfolio/includes/project_card.html" with project=project subheading=True only %}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

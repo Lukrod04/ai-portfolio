@@ -1,0 +1,105 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}{{ project.title }} | AI Portfolio{% endblock %}
+
+{% block content %}
+<article class="container page-section tone-{{ project.category }}">
+    <header class="page-heading detail-heading">
+        <a class="back-link" href="{% url 'portfolio:projects' %}">All projects</a>
+        <p class="category">{{ project.get_category_display }}</p>
+        <h1>{{ project.title }}</h1>
+        <p class="lead">{{ project.summary }}</p>
+        {% if project.project_pdf %}
+            <div class="project-links">
+                <a class="button button-secondary" href="{{ project.project_pdf.url }}">View project PDF</a>
+            </div>
+        {% endif %}
+    </header>
+
+    <div class="detail-layout">
+        <div class="detail-story">
+            <section>
+                <h2>Business problem</h2>
+                {{ project.problem|linebreaks }}
+            </section>
+            {% if project.video_clip %}
+                <section class="project-video" aria-labelledby="project-video-heading">
+                    <h2 id="project-video-heading">Video excerpt</h2>
+                    {% if project.video_caption %}
+                        <p>{{ project.video_caption }}</p>
+                    {% endif %}
+                    <video controls playsinline preload="metadata" src="{{ project.video_clip.url }}"
+                        {% if project.video_poster %}poster="{{ project.video_poster.url }}"{% endif %}
+                        aria-label="{{ project.video_caption|default:'Project video excerpt' }}">
+                        <a href="{{ project.video_clip.url }}">Open video file</a>
+                    </video>
+                    {% if project.video_poster %}
+                        <a class="project-video-still" href="{{ project.video_poster.url }}">View full-size video still</a>
+                    {% endif %}
+                </section>
+            {% endif %}
+            <section>
+                <h2>Key features</h2>
+                <ul class="feature-list">
+                    {% for feature in project.feature_list %}
+                        <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% if project.contribution %}
+                <section>
+                    <h2>Contribution</h2>
+                    {{ project.contribution|linebreaks }}
+                </section>
+            {% endif %}
+            {% if project.challenge %}
+                <section>
+                    <h2>Biggest challenge</h2>
+                    {{ project.challenge|linebreaks }}
+                </section>
+            {% endif %}
+            {% if project.lessons %}
+                <section>
+                    <h2>Lessons learned</h2>
+                    {{ project.lessons|linebreaks }}
+                </section>
+            {% endif %}
+        </div>
+
+        <aside class="detail-sidebar" aria-label="Project visual and resources">
+            {% if project.screenshot %}
+                <figure class="project-figure">
+                    <figcaption>{{ project.screenshot_caption|default:"Project visual" }}</figcaption>
+                    <a class="project-image-link" href="{{ project.screenshot.url }}" aria-label="View full-size image for {{ project.title }}">
+                        <img src="{{ project.screenshot.url }}" alt="{{ project.screenshot_alt|default:project.title }}">
+                    </a>
+                </figure>
+            {% elif project.workflow_steps %}
+                <figure class="project-figure">
+                    <figcaption>How it works</figcaption>
+                    {% include "portfolio/includes/workflow.html" with steps=project.workflow_steps only %}
+                </figure>
+            {% endif %}
+
+            <section class="tool-panel">
+                <h2>Tools used</h2>
+                <ul class="tool-list" role="list">
+                    {% for tool in project.tool_list %}
+                        <li>{{ tool }}</li>
+                    {% endfor %}
+                </ul>
+                {% if project.demo_url or project.source_url %}
+                    <div class="project-links">
+                        {% if project.demo_url %}
+                            <a class="button" href="{{ project.demo_url }}">Open demo</a>
+                        {% endif %}
+                        {% if project.source_url %}
+                            <a class="button button-secondary" href="{{ project.source_url }}">Source code</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </section>
+        </aside>
+    </div>
+</article>
+{% endblock %}

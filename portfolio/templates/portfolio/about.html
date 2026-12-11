@@ -1,0 +1,19 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}About | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <header class="page-heading">
+        <h1>About{% if profile.display_name %} {{ profile.display_name }}{% endif %}</h1>
+    </header>
+    <div class="prose">
+        {% if profile.bio %}
+            {{ profile.bio|linebreaks }}
+        {% else %}
+            <p>This portfolio collects projects in applied AI, machine learning, and Django development.</p>
+        {% endif %}
+        <a class="button" href="{% url 'portfolio:projects' %}">Browse projects</a>
+    </div>
+</section>
+{% endblock %}

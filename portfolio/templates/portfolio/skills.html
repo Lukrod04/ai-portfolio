@@ -1,0 +1,28 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Skills | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <header class="page-heading">
+        <h1>Skills</h1>
+        <p class="lead">See which projects use each tool.</p>
+    </header>
+
+    <dl class="skills-grid">
+        {% for tool, projects in tools %}
+            <div class="skill">
+                <dt>{{ tool }}</dt>
+                {% for project in projects %}
+                    <dd><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></dd>
+                {% endfor %}
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <dt>Project skills</dt>
+                <dd>Skills coming soon.</dd>
+            </div>
+        {% endfor %}
+    </dl>
+</section>
+{% endblock %}

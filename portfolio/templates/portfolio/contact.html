@@ -1,0 +1,31 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Contact | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <header class="page-heading">
+        <h1>Contact</h1>
+    </header>
+    <div class="prose">
+        {% if profile.email or profile.phone or profile.github_url or profile.linkedin_url %}
+            <ul class="contact-list" role="list">
+                {% if profile.email %}
+                    <li><span>Email</span> <a href="mailto:{{ profile.email|urlencode:'@' }}">{{ profile.email }}</a></li>
+                {% endif %}
+                {% if profile.phone %}
+                    <li><span>Phone</span> <a href="tel:{{ profile.dialing_number }}">{{ profile.phone }}</a></li>
+                {% endif %}
+                {% if profile.github_url %}
+                    <li><span>GitHub</span> <a href="{{ profile.github_url }}">View GitHub profile</a></li>
+                {% endif %}
+                {% if profile.linkedin_url %}
+                    <li><span>LinkedIn</span> <a href="{{ profile.linkedin_url }}">View LinkedIn profile</a></li>
+                {% endif %}
+            </ul>
+        {% else %}
+            <p>Contact details coming soon.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

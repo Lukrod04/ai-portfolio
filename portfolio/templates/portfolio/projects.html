@@ -1,0 +1,20 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Projects | AI Portfolio{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <header class="page-heading">
+        <h1>Projects</h1>
+        <p class="lead">Browse the portfolio and see how each project works.</p>
+    </header>
+
+    <div class="project-grid">
+        {% for project in projects %}
+            {% include "portfolio/includes/project_card.html" with project=project only %}
+        {% empty %}
+            <p class="empty-state">Projects coming soon.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
